@@ -1,6 +1,6 @@
 [Unit]
 Description=Sync display images from Google Drive
-Documentation=https://github.com/peterbaker/lowertown-display-bridge
+Documentation=https://github.com/LowertownBarCafe/lowertown-display-bridge
 After=network-online.target
 Wants=network-online.target
 

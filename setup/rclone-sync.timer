@@ -1,6 +1,6 @@
 [Unit]
 Description=Poll Google Drive for display images every 60 seconds
-Documentation=https://github.com/peterbaker/lowertown-display-bridge
+Documentation=https://github.com/LowertownBarCafe/lowertown-display-bridge
 
 [Timer]
 OnBootSec=30

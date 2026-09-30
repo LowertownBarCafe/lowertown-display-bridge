@@ -359,7 +359,7 @@ ssh lt-pi 'chmod 600 /home/pi/display-bridge/gdrive-key.json'
 ```bash
 ssh lt-pi
 sudo apt install -y git
-git clone https://github.com/peterbaker/lowertown-display-bridge.git /home/pi/display-bridge
+git clone https://github.com/LowertownBarCafe/lowertown-display-bridge.git /home/pi/display-bridge
 cd /home/pi/display-bridge
 sudo bash setup/setup.sh
 ```
