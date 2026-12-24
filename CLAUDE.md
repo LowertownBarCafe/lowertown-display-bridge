@@ -117,6 +117,7 @@ All scheduling uses local `America/Detroit` time. The systemd service sets `TZ=A
 
 - SSH: `ssh lowertown-pi` or `ssh lt-pi` — both work (configured as aliases in `~/.ssh/config`)
 - Hard reboot: TP-Link Kasa smart plug app (if SSH unreachable)
+- Display answers ping but not TCP 1515: it is frozen and needs a restart at the screen. See "Display frozen" in `README.md`; unplugging it does not restart it (it has a battery)
 - If Tailscale offline: power-cycle via Kasa app; Tailscale auto-reconnects
 - If prompted for key passphrase: run `ssh-add --apple-load-keychain` to load from macOS Keychain
 

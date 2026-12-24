@@ -112,6 +112,42 @@ sudo systemctl restart display-bridge
 journalctl -u display-bridge -n 20        # look for "Found display at …"
 ```
 
+### Display frozen (answers ping, won't update)
+
+The screen keeps showing its last image even when it has stopped listening, so a freeze looks like a wrong or old menu. This happened on 2026-12-23: the display answered ping, but its control port (TCP 1515) timed out from 11:45 AM until someone power cycled it. The cause is unknown.
+
+**Confirm it** (during open hours; the display is normally off overnight until about 07:45):
+
+```bash
+ssh lt-pi
+cd /home/pi/display-bridge
+journalctl -u display-bridge -n 50        # look for "Display unreachable — deferring pushes"
+grep '"host"' config.json                 # the display's IP
+ping -c 3 <display-ip>
+node bridge.js discover                   # lists every device answering on port 1515
+```
+
+| Ping | `discover` | Meaning |
+|------|------------|---------|
+| Answers | Does not list the display | **Frozen.** Restart the display, below |
+| No answer | Lists a different IP | The IP changed. See [Display IP changed](#display-ip-changed-router-reboot-etc) |
+| No answer | Finds nothing | Display is off, out of battery, or off WiFi. Check its charger, then try the restart below |
+| Answers | Lists the display | Not this freeze. Read the log for the actual send error |
+
+**Restart the display** (someone has to be at the screen; restarting the Pi or the daemon does not restart the display):
+
+1. **Hold Power for 2 seconds**, until the screen turns white. White means off.
+2. **Press Power once** to turn it back on.
+3. Wait. Once port 1515 answers, the bridge sends the current menu by itself, usually within a minute or two. The log says `Display reachable again — pushing catch-up image`.
+
+**Unplugging the charger does not restart it.** The display has a battery and keeps running.
+
+**If the buttons do nothing**, the battery may be flat. Samsung's manual says to disconnect the charger, remove the battery (behind the sliding battery cover), reconnect the charger, put the battery back, and try the buttons again.
+
+**Do not hold two buttons together.** Holding Mode and Bluetooth for 5 seconds is a factory reset: it erases the setup, resets the PIN, and turns Network Standby off. If that happens, follow [Factory reset on-site](#step-2--change-the-displays-wifi) (method C).
+
+Source for the button steps: Samsung's EM32DX user guide, BN81-27642C-00, pages 11, 12 and 23. The Mode and Bluetooth pairing for the reset comes from our own notes and a third-party setup guide, because the button icons were missing from the copy of the manual we could read.
+
 ### Update bridge software
 
 From your Mac (one command):
