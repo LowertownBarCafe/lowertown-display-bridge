@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-24
+
+### Added
+- **README: how to recognise and fix a frozen display.** On 2026-12-23 the
+  EM32DX answered ping while TCP 1515 timed out from 11:45 AM until it was power
+  cycled. The runbook now has the checks that tell a freeze from an IP change or
+  a dead battery, and the restart steps from Samsung's manual. Docs only.
+
 ## 2026-09-22
 
 ### Changed
